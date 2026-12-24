@@ -1,26 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-
-const NAV_LINKS = [
-  { href: "#why", label: "Why MNEMORA" },
-  { href: "#compare", label: "Comparison" },
-  { href: "#agents", label: "Agent Team" },
-  { href: "#memory", label: "Memory Loop" },
-  { href: "#use-cases", label: "Use Cases" },
-  { href: "#trust", label: "Trust & Roadmap" },
-  { href: "#atlas", label: "Visual Atlas" },
-];
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { BookOpen, PlayCircle, Sparkles } from "lucide-react";
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isDemo = pathname?.startsWith("/demo");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/70 bg-[#040814]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#" className="flex items-center gap-2.5">
-          {/* Luminous layered memory core motif */}
+    <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#040814]/88 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2.5 shrink-0">
           <svg
             width="30"
             height="30"
@@ -62,62 +53,47 @@ export function Navbar() {
               CONTINUOUS MEMORY
             </div>
           </div>
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-xs font-medium text-slate-300 transition hover:text-cyan-300"
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* Primary two-route segmented switcher */}
+        <nav
+          aria-label="Primary navigation"
+          className="flex items-center rounded-full border border-slate-800 bg-slate-900/70 p-1"
+        >
+          <Link
+            href="/"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:px-4 ${
+              !isDemo
+                ? "bg-slate-800 text-white shadow-sm ring-1 ring-white/10"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            <span>Introduction</span>
+          </Link>
+          <Link
+            href="/demo"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:px-4 ${
+              isDemo
+                ? "bg-gradient-to-r from-cyan-400/25 via-blue-500/25 to-purple-500/25 text-cyan-200 ring-1 ring-cyan-400/40"
+                : "text-slate-400 hover:text-cyan-200"
+            }`}
+          >
+            <PlayCircle className="h-3.5 w-3.5" />
+            <span>Live Demo</span>
+          </Link>
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href="#brief-demo"
-            className="rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
+        <div className="hidden items-center sm:flex">
+          <Link
+            href={isDemo ? "/" : "/demo"}
+            className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
           >
-            See Live Brief
-          </a>
+            <Sparkles className="h-3.5 w-3.5" />
+            {isDemo ? "Back to Guide" : "Launch Demo"}
+          </Link>
         </div>
-
-        <button
-          type="button"
-          className="rounded-lg border border-slate-700/80 p-2 text-slate-300 lg:hidden"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
-
-      {open && (
-        <div className="border-t border-slate-800/80 bg-[#070e20]/95 px-4 py-4 lg:hidden">
-          <div className="flex flex-col gap-3">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="text-sm font-medium text-slate-200 hover:text-cyan-300"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#brief-demo"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex w-fit rounded-full border border-cyan-400/40 bg-cyan-400/15 px-4 py-1.5 text-xs font-semibold text-cyan-200"
-            >
-              See Live Brief
-            </a>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
